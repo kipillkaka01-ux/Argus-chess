@@ -14,32 +14,24 @@ object Classifier {
      * Версия формулы значков. При любой правке этого файла увеличь число на 1 —
      * все сохранённые партии пересчитаются сами (из сохранённых оценок, без движка).
      */
-    const val VERSION = 7
-
-    fun accuracyOf(loss: Double): Double =
-        (103.1668 * exp(-0.04354 * max(0.0, loss)) - 3.1669).coerceIn(0.0, 100.0)
-
-    /** «Сила игры» только по точности (если рейтинги игроков неизвестны). */
-    fun performance(accuracy: Double): Int {
-        val pts = listOf(0.0 to 100.0, 50.0 to 400.0, 60.0 to 600.0, 66.8 to 750.0, 73.9 to 1000.0, 80.0 to 1250.0,
-            83.7 to 1450.0, 88.0 to 1700.0, 91.0 to 1950.0, 94.8 to 2300.0, 97.0 to 2600.0, 99.0 to 2900.0, 100.0 to 3100.0)
-        for (i in 1 until pts.size) {
-            val (a0, r0) = pts[i - 1]
-            val (a1, r1) = pts[i]
-            if (accuracy <= a1) return (r0 + (r1 - r0) * (accuracy - a0) / (a1 - a0)).toInt()
-        }
-        return 3100
-    }
+    const val VERSION = 8
 
     /**
-     * Примерный «рейтинг партии» как у chess.com: от реального рейтинга игрока,
-     * с поправкой на точность и результат (победа +200, поражение −200).
-     * Подогнано по отчётам chess.com, погрешность около ±150.
+     * Точность одного хода по падению шансов (win%). Коэффициент 0.11 и усреднение ниже
+     * подобраны по 15 партиям с точностью chess.com (30 сторон): средняя ошибка ±4,5
+     * вместо ±14,7 у прежней формулы lichess.
+     */
+    fun accuracyOf(loss: Double): Double =
+        (103.1668 * exp(-0.11 * max(0.0, loss)) - 3.1669).coerceIn(0.0, 100.0)
+
+    /**
+     * «Рейтинг партии» как у chess.com: точность + результат + рейтинг игрока.
+     * Подогнано по 18 отчётам chess.com (ошибка около ±250 — у chess.com он и сам шумный).
      */
     fun gameRating(accuracy: Double, elo: Int? = null, result: Int? = null): Int {
-        val perf = performance(accuracy)
-        val r = if (elo == null) perf.toDouble()
-        else elo + 0.3 * (perf - elo) + when (result) { 1 -> 200.0; -1 -> -200.0; else -> 0.0 }
+        val res = (result ?: 0).toDouble()
+        val r = if (elo != null && elo > 0) -1305.0 + 22.08 * accuracy + 0.62 * elo + 216.6 * res
+        else -636.0 + 17.86 * accuracy + 237.4 * res
         return ((r.coerceIn(100.0, 3200.0) + 25) / 50).toInt() * 50
     }
 
@@ -89,12 +81,11 @@ object Classifier {
 
     fun sideAccuracy(moves: List<MoveRecord>): Double {
         if (moves.isEmpty()) return 0.0
-        // Гармоническое среднее: каждая грубая ошибка сильно тянет точность вниз.
-        // По сравнению с отчётами chess.com оно ближе всего к их цифрам.
-        val acc = moves.map { it.accuracy.coerceAtLeast(1.0) }
-        val harm = acc.size / acc.sumOf { 1.0 / it }
-        // подобрано по трём партиям с отчётами chess.com (ошибка около ±2)
-        return 0.85 * harm + 0.15 * acc.average()
+        // Степенное среднее с показателем 0.5: между обычным и гармоническим.
+        // Один зевок заметно снижает точность, но не обнуляет её, как у chess.com.
+        val acc = moves.map { it.accuracy.coerceIn(0.0, 100.0) }
+        val m = acc.sumOf { kotlin.math.sqrt(it) } / acc.size
+        return m * m
     }
 
     fun phaseOf(p: Position, ply: Int, inBook: Boolean): Phase = when {
