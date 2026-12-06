@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Фигура Argus: wn. Сгенерировано pieces/gen.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="45dp" android:height="45dp"
+    android:viewportWidth="45" android:viewportHeight="45">
+    <path android:fillColor="#FFFFFF" android:strokeColor="#312E2B" android:strokeWidth="1.5" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M11.3,35 H33.7 A1.8,1.8 0 0 1 35.5,36.8 V37.7 A1.8,1.8 0 0 1 33.7,39.5 H11.3 A1.8,1.8 0 0 1 9.5,37.7 V36.8 A1.8,1.8 0 0 1 11.3,35 Z" />
+    <path android:fillColor="#FFFFFF" android:strokeColor="#312E2B" android:strokeWidth="1.5" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M14.5,35 C14.2,30 16.5,27 19.8,24.6 C17.4,24.6 14.6,25.6 12.6,27.6 C11,29.1 8.6,28.7 8,26.7 C7.5,24.9 8.3,23.2 9.8,21.7 C12.6,18.9 14.6,15.8 16,12.8 C16.8,11.1 17.6,9.8 18.7,8.9 L19,5.2 L21.7,7.6 C28,8.1 33.4,13 35,19.8 C36.2,25.2 35.6,30.4 34.6,35 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#312E2B" android:strokeWidth="1.3" android:strokeLineCap="round" android:pathData="M22,8.2 C27.5,9.8 31.3,14.3 32.6,20.6 C33.5,25 33.2,29.5 32.4,33.5" />
+    <path android:fillColor="#312E2B" android:pathData="M15.450000000000001,15.6 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z" />
+    <path android:fillColor="#312E2B" android:pathData="M9.1,25.2 a0.8,0.8 0 1,0 1.6,0 a0.8,0.8 0 1,0 -1.6,0 Z" />
+</vector>

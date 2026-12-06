@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Иконка Argus: глаз с шахматной радужкой. Координаты нарисованы в сетке 120×120 и уменьшены в безопасную зону. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.62"
+        android:scaleY="0.62"
+        android:translateX="16.8"
+        android:translateY="18">
+        <path
+            android:fillColor="#EEEED2"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="6"
+            android:strokeLineJoin="round"
+            android:pathData="M14,58 Q60,12 106,58 Q60,104 14,58Z" />
+        <group>
+            <clip-path android:pathData="M39,58 a21,21 0 1,0 42,0 a21,21 0 1,0 -42,0 Z" />
+            <path android:fillColor="#B9CF93" android:pathData="M39,37 h42 v42 h-42 Z" />
+            <path android:fillColor="#302E2B" android:pathData="M39,37 h10.5 v10.5 h-10.5 Z M60,37 h10.5 v10.5 h-10.5 Z M49.5,47.5 h10.5 v10.5 h-10.5 Z M70.5,47.5 h10.5 v10.5 h-10.5 Z M39,58 h10.5 v10.5 h-10.5 Z M60,58 h10.5 v10.5 h-10.5 Z M49.5,68.5 h10.5 v10.5 h-10.5 Z M70.5,68.5 h10.5 v10.5 h-10.5 Z" />
+        </group>
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="5"
+            android:pathData="M39,58 a21,21 0 1,0 42,0 a21,21 0 1,0 -42,0 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:strokeColor="#302E2B"
+            android:strokeWidth="2"
+            android:pathData="M64.5,49 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0 Z" />
+    </group>
+</vector>

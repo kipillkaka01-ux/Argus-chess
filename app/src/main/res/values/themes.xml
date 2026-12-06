@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="argus_bg">#FF312E2B</color>
+    <color name="argus_bar">#FF262421</color>
+    <color name="ic_bg">#FF769656</color>
+
+    <style name="Theme.Argus" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/argus_bg</item>
+        <item name="android:statusBarColor">@color/argus_bar</item>
+        <item name="android:navigationBarColor">@color/argus_bar</item>
+    </style>
+</resources>
